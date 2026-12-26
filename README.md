@@ -1,0 +1,51 @@
+# Inkmate Partien
+
+The WordPress plugin of [Inkmate](https://inkmate.eu): a chess club shows its season, its team matches and its games on its
+own site. What it does for a club stands in [`inkmate-partien/readme.txt`](inkmate-partien/readme.txt).
+
+- `inkmate-partien/` is the plugin, without a build step: what lies there is what runs.
+- `dev/fake-inkmate.mjs` answers like Inkmate's read API, with a made-up club.
+- `tests/` run inside a real WordPress; only Inkmate is faked.
+
+## Working on it
+
+Needs Docker, Node and Python. On Windows run these in Git Bash with `MSYS_NO_PATHCONV=1`.
+
+```bash
+docker compose up -d
+docker compose run --rm cli sh /dev-files/set-up.sh http://localhost:8097
+```
+
+The site is http://localhost:8097 (user `admin`, password `local-only`). The tests need
+[phpunit-10.phar](https://phar.phpunit.de/phpunit-10.phar) as `.tools/phpunit.phar`:
+
+```bash
+docker compose run --rm cli sh /dev-files/run-tests.sh
+```
+
+The oldest supported WordPress beside it:
+
+```bash
+export WP_TAG=6.5-php8.1-apache CLI_TAG=cli-php8.1 PORT=8197 FAKE_PORT=8198
+docker compose -p inkmate-wp65 up -d
+docker compose -p inkmate-wp65 run --rm cli sh /dev-files/set-up.sh http://localhost:8197
+docker compose -p inkmate-wp65 run --rm cli sh /dev-files/run-tests.sh
+```
+
+Before a release also:
+
+| What | How |
+|---|---|
+| Settings, editor and pages in a browser | `node dev/walk.cjs <folder of playwright> <folder for pictures>` |
+| Every view, wide and narrow | `node dev/shots.cjs <folder of playwright> <folder for pictures>` |
+| Page caches leave out pages with games | `docker compose run --rm cli sh /dev-files/page-caches.sh http://localhost:8097 wp-super-cache w3-total-cache wp-fastest-cache` |
+| The rules of wordpress.org | the plugin "Plugin Check": `wp plugin check inkmate-partien` |
+
+The texts in the code are English. The German ones stand in `dev/german.txt`; `python dev/translate.py` writes the `.po` and fails
+when one is missing, `wp i18n make-mo wp-content/plugins/inkmate-partien/languages` makes the `.mo`.
+
+`python dev/build-zip.py` packs the ZIP.
+
+## Licence
+
+GPL-2.0-or-later. The pieces are by Cburnett (GPL-2.0-or-later), chess.js is by Jeff Hlywa (BSD-2-Clause).

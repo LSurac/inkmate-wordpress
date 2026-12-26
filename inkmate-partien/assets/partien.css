@@ -1,0 +1,130 @@
+/*
+ * Fonts, colours and sizes come from the site's theme. A theme may set --inkmate-accent on .inkmate; without it the lines take the
+ * colour of the text. The layout follows the width of the block, not of the window.
+ */
+.inkmate {
+	--inkmate-line: color-mix(in srgb, currentColor 18%, transparent);
+	--inkmate-wash: color-mix(in srgb, currentColor 6%, transparent);
+	--inkmate-light: #eef0e5;
+	--inkmate-dark: #8fae8b;
+	container: inkmate / inline-size;
+	scroll-margin-top: 6rem;
+	margin-block: 1.5em;
+}
+.inkmate p { margin: 0 0 0.6em; }
+.inkmate .inkmate-title { margin: 0 0 0.5em; }
+.inkmate .inkmate-subtitle { margin: 1.4em 0 0.5em; }
+.inkmate .inkmate-about { margin-bottom: 0.2em; opacity: 0.8; }
+.inkmate .inkmate-back { margin-bottom: 1.4em; }
+.inkmate .inkmate-score { font-size: 1.6em; font-weight: 700; }
+.inkmate .inkmate-report > p { max-width: 65ch; }
+.inkmate-soft { font-size: 0.875em; opacity: 0.8; }
+.inkmate .inkmate-credit { margin-top: 1em; font-size: 0.8em; }
+.inkmate-only-narrow { display: none; }
+
+/* Season and boards */
+.inkmate table { width: 100%; margin: 0; border: 0; border-collapse: collapse; font-size: 0.95em; }
+.inkmate :is(th, td) { padding: 0.75em 0.6em; border: 0; border-bottom: 1px solid var(--inkmate-line); background: none; text-align: left; vertical-align: top; }
+.inkmate th { border-bottom: 2px solid var(--inkmate-accent, currentColor); font-size: 0.875em; font-weight: 600; }
+.inkmate :is(th, td).inkmate-result { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inkmate td.inkmate-result { font-weight: 700; }
+.inkmate td.inkmate-date { white-space: nowrap; }
+
+/* A narrow block turns each row into a small card. */
+@container inkmate (max-width: 620px) {
+	.inkmate thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.inkmate :is(table, tbody) { display: block; }
+	.inkmate tbody { border-top: 2px solid var(--inkmate-accent, currentColor); }
+	.inkmate tbody tr { display: grid; gap: 0 0.75em; padding: 0.75em 0; border-bottom: 1px solid var(--inkmate-line); }
+	.inkmate tbody td { padding: 0; border: 0; }
+	.inkmate-only-narrow { display: inline; }
+
+	.inkmate-season tbody tr { column-gap: 0.3em; grid-template: "teams teams result" "round date date" "games games games" / auto 1fr auto; }
+	.inkmate-season td.inkmate-teams { grid-area: teams; }
+	.inkmate-season td.inkmate-result { grid-area: result; padding-left: 0.5em; }
+	.inkmate-season td.inkmate-round { grid-area: round; font-size: 0.875em; opacity: 0.8; }
+	.inkmate-season td.inkmate-date { grid-area: date; font-size: 0.875em; opacity: 0.8; }
+	.inkmate-season td.inkmate-date::before { content: "· "; }
+	.inkmate-season td.inkmate-games { grid-area: games; }
+
+	.inkmate-boards tbody tr { grid-template: "board white result" "board black games" / 1.6em 1fr auto; }
+	.inkmate-boards td.inkmate-board { grid-area: board; opacity: 0.8; }
+	.inkmate-boards td.inkmate-white { grid-area: white; }
+	.inkmate-boards td.inkmate-black { grid-area: black; }
+	.inkmate-boards td.inkmate-result { grid-area: result; text-align: right; }
+	.inkmate-boards td.inkmate-games { grid-area: games; text-align: right; }
+}
+
+/* Boxes in place of games */
+.inkmate-box { padding: 1.25em 1.5em; border: 1px solid var(--inkmate-line); background: var(--inkmate-wash); }
+.inkmate-box p:last-child { margin-bottom: 0; }
+.inkmate .inkmate-box-title { margin-bottom: 0.3em; font-size: 1.1em; font-weight: 700; }
+.inkmate-box.is-warning { border-color: #dba617; background: #fcf5e4; color: #1e1e1e; }
+.inkmate-box.is-warning a { color: #135e96; }
+
+/* Inkmate's own embed */
+.inkmate-frame { display: block; width: 100%; max-width: 560px; height: 760px; border: 0; }
+.inkmate-consent { max-width: 560px; box-sizing: border-box; }
+.inkmate-load { display: inline-block; padding: 0.7em 1.3em; text-decoration: none; }
+
+/* The game */
+.inkmate-viewer { display: grid; gap: 1.5em; }
+.inkmate-viewer:not(.is-live) .inkmate-stage { display: none; }
+.inkmate-chessboard { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; max-width: 560px; aspect-ratio: 1; }
+.inkmate-square { position: relative; aspect-ratio: 1; background: var(--inkmate-square) center / 92% no-repeat; font: 600 11px/1 system-ui, sans-serif; color: #2f3b2c; }
+.inkmate-square.is-light { --inkmate-square: var(--inkmate-light); }
+.inkmate-square.is-dark { --inkmate-square: var(--inkmate-dark); }
+.inkmate-square.is-from { --inkmate-square: #f2df88; }
+.inkmate-square.is-to { --inkmate-square: #dcbf55; }
+.inkmate-square[data-rank]::before { content: attr(data-rank); position: absolute; top: 3px; left: 3px; }
+.inkmate-square[data-file]::after { content: attr(data-file); position: absolute; right: 3px; bottom: 3px; }
+.inkmate-wK { background-image: url(pieces/wK.svg); }
+.inkmate-wQ { background-image: url(pieces/wQ.svg); }
+.inkmate-wR { background-image: url(pieces/wR.svg); }
+.inkmate-wB { background-image: url(pieces/wB.svg); }
+.inkmate-wN { background-image: url(pieces/wN.svg); }
+.inkmate-wP { background-image: url(pieces/wP.svg); }
+.inkmate-bK { background-image: url(pieces/bK.svg); }
+.inkmate-bQ { background-image: url(pieces/bQ.svg); }
+.inkmate-bR { background-image: url(pieces/bR.svg); }
+.inkmate-bB { background-image: url(pieces/bB.svg); }
+.inkmate-bN { background-image: url(pieces/bN.svg); }
+.inkmate-bP { background-image: url(pieces/bP.svg); }
+
+/* Themes colour every button with strong selectors (Twenty Twenty-One); a list of moves must stay a list. */
+.inkmate-viewer button { background: var(--inkmate-button, transparent) !important; color: inherit !important; }
+.inkmate-controls { display: grid; grid-template-columns: repeat(4, minmax(40px, 1fr)) minmax(max-content, 2fr); gap: 6px; max-width: 560px; margin-top: 12px; }
+.inkmate-controls button { min-height: 44px; padding: 0 0.5em; border: 1px solid var(--inkmate-line); border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; }
+.inkmate-controls button:hover { --inkmate-button: var(--inkmate-wash); }
+.inkmate-controls button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.inkmate-controls svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.inkmate-viewer :is(button, .inkmate-chessboard):focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Without the script every comment stands below the other; with it only the current move's. */
+.inkmate-note-title { font-weight: 700; }
+.inkmate-viewer:not(.is-live) .inkmate-note.is-plain,
+.inkmate-viewer.is-live .inkmate-note:not(.is-current) { display: none; }
+.inkmate-viewer.is-live .inkmate-notes { min-height: 7em; box-sizing: border-box; margin-bottom: 1em; padding: 1em; background: var(--inkmate-wash); }
+.inkmate-note p:last-child { margin-bottom: 0; }
+
+.inkmate .inkmate-moves { margin: 0; padding: 0; list-style: none; }
+.inkmate-viewer.is-live .inkmate-moves { max-height: 21em; overflow-y: auto; }
+.inkmate-moves li { display: grid; grid-template-columns: 2.6em 1fr 1fr; align-items: center; margin: 0; }
+.inkmate-number { opacity: 0.8; }
+.inkmate-move { padding: 0.3em 0.6em; border: 0; border-radius: 4px; font: inherit; text-align: left; }
+button.inkmate-move { cursor: pointer; }
+button.inkmate-move:hover { --inkmate-button: var(--inkmate-wash); }
+button.inkmate-move.is-current { --inkmate-button: color-mix(in srgb, currentColor 16%, transparent); box-shadow: inset 3px 0 var(--inkmate-accent, currentColor); font-weight: 700; }
+
+@container inkmate (min-width: 780px) {
+	.inkmate-viewer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2em; align-items: start; }
+}
+
+/* The block's controls in the editor */
+.inkmate-editor-views { display: flex; margin-bottom: 16px; }
+.inkmate-editor-views button { flex: 1; justify-content: center; }
+.inkmate-editor-label { margin-bottom: 8px; font-weight: 600; }
+.inkmate-editor-help { color: #50575e; font-size: 13px; }
+.inkmate-editor-hint { padding: 12px; background: #f0f0f0; }
+.inkmate-editor-link { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; width: 100%; }
+.inkmate-editor-link > :first-child { flex: 1 1 260px; }

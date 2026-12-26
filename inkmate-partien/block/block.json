@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "inkmate/partien",
+	"title": "Inkmate Partien",
+	"category": "embed",
+	"icon": "games",
+	"description": "Shows a season, a team match or a game from Inkmate. New games appear by themselves.",
+	"keywords": [ "schach", "chess", "pgn" ],
+	"textdomain": "inkmate-partien",
+	"attributes": {
+		"view": { "type": "string", "enum": [ "season", "match", "game" ], "default": "season" },
+		"team": { "type": "integer", "default": 0 },
+		"season": { "type": "integer", "default": 0 },
+		"match": { "type": "integer", "default": 0 },
+		"game": { "type": "string", "default": "" },
+		"url": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"clickToLoad": { "type": "boolean" }
+	},
+	"supports": { "align": [ "wide", "full" ], "html": false },
+	"editorScript": "inkmate-partien-editor",
+	"style": "inkmate-partien"
+}

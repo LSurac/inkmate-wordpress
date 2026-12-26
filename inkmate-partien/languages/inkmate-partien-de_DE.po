@@ -1,0 +1,427 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Inkmate Partien\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: inkmate-partien\n"
+
+msgid "New games appear by themselves."
+msgstr "Neue Partien erscheinen von selbst."
+
+msgid "What should stand here?"
+msgstr "Was soll hier stehen?"
+
+msgid "Season"
+msgstr "Saison"
+
+msgid "Match"
+msgstr "Kampf"
+
+msgid "Game"
+msgstr "Partie"
+
+msgid "Team"
+msgstr "Mannschaft"
+
+msgid "Choose a team"
+msgstr "Mannschaft wählen"
+
+msgid "Always the current one"
+msgstr "Immer die aktuelle"
+
+msgid "In summer the page changes to the new season by itself."
+msgstr "Im Sommer wechselt die Seite von selbst zur neuen Saison."
+
+msgid "Always the latest one with games"
+msgstr "Immer der letzte mit Partien"
+
+msgid "Choose a match"
+msgstr "Kampf wählen"
+
+msgid "Choose a game"
+msgstr "Partie wählen"
+
+msgid "Matches and games open on this page. You need not create further pages."
+msgstr "Kämpfe und Partien öffnen sich auf dieser Seite. Du musst keine weiteren Seiten anlegen."
+
+msgid "Shows a season, match or game the way Inkmate designs it."
+msgstr "Zeigt Saison, Kampf oder Partie so, wie Inkmate sie gestaltet."
+
+msgid "Load only after a click"
+msgstr "Erst nach einem Klick laden"
+
+msgid "Before it, no IP address of your visitors goes to Inkmate."
+msgstr "Vorher geht keine IP-Adresse eurer Besucher an Inkmate."
+
+msgid "Paste the link or the code that Inkmate gives you under \"Show on the club's website\"."
+msgstr "Füge den Link oder den Code ein, den dir Inkmate unter „Auf der Vereinsseite zeigen“ gibt."
+
+msgid "Link or code from Inkmate"
+msgstr "Link oder Code aus Inkmate"
+
+msgid "Insert the games"
+msgstr "Partien einfügen"
+
+msgid "This is not a link from Inkmate."
+msgstr "Das ist kein Link aus Inkmate."
+
+msgid "With the Pro plan you choose the team and season right here."
+msgstr "Mit dem Tarif Pro wählst du Mannschaft und Saison hier direkt aus."
+
+msgid "Enter the key"
+msgstr "Schlüssel eintragen"
+
+msgid "Use a link from Inkmate instead"
+msgstr "Stattdessen einen Link aus Inkmate nehmen"
+
+msgid "Use another link"
+msgstr "Anderen Link nehmen"
+
+msgid "Choose team and season instead"
+msgstr "Stattdessen Mannschaft und Saison wählen"
+
+msgid "This is not a link from Inkmate. Paste the link or the code that Inkmate gives you under \"Show on the club's website\"."
+msgstr "Das ist kein Link aus Inkmate. Füge den Link oder den Code ein, den dir Inkmate unter „Auf der Vereinsseite zeigen“ gibt."
+
+msgid "Games from Inkmate"
+msgstr "Partien aus Inkmate"
+
+msgid "The games come from inkmate.eu. Loading them sends your IP address there."
+msgstr "Die Partien kommen von inkmate.eu. Beim Laden wird deine IP-Adresse dorthin übertragen."
+
+msgid "Load the games"
+msgstr "Partien laden"
+
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Where this site shows chess games with a link from Inkmate, the games load from app.inkmate.eu: your IP address is sent there, by default only after you click \"Load the games\". Where the site has a key from Inkmate, its own server fetches the games and keeps them for 24 hours at most; your browser then has no contact with Inkmate."
+msgstr "Zeigt diese Website Schachpartien über einen Link aus Inkmate, laden die Partien von app.inkmate.eu: Dabei wird deine IP-Adresse dorthin übertragen, in der Voreinstellung erst nach deinem Klick auf „Partien laden“. Hat die Website einen Schlüssel von Inkmate, holt ihr eigener Server die Partien und bewahrt sie höchstens 24 Stunden auf; dein Browser hat dann keinen Kontakt zu Inkmate."
+
+msgid "You may not change these settings."
+msgstr "Du darfst diese Einstellungen nicht ändern."
+
+msgid "Saved."
+msgstr "Gespeichert."
+
+msgid "Please paste the secret from Inkmate first."
+msgstr "Füge bitte zuerst das Geheimnis aus Inkmate ein."
+
+msgid "This is not a key from Inkmate. It starts with imk_."
+msgstr "Das ist kein Schlüssel aus Inkmate. Er beginnt mit imk_."
+
+msgid "Inkmate refuses this key. Is it complete, and does the club have the Pro plan?"
+msgstr "Inkmate lehnt diesen Schlüssel ab. Ist er vollständig, und hat der Verein den Tarif Pro?"
+
+msgid "Connection to Inkmate"
+msgstr "Verbindung zu Inkmate"
+
+msgid "Key"
+msgstr "Schlüssel"
+
+msgid "The key stands in %s and is changed there."
+msgstr "Der Schlüssel steht in %s und wird dort geändert."
+
+msgid "With the Pro plan the games become part of your pages, and your visitors have no contact with Inkmate. Without a key you can show the games with a link from Inkmate."
+msgstr "Mit dem Tarif Pro werden die Partien Teil eurer Seiten, und eure Besucher haben keinen Kontakt zu Inkmate. Ohne Schlüssel könnt ihr die Partien mit einem Link aus Inkmate zeigen."
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Enter another key"
+msgstr "Anderen Schlüssel eintragen"
+
+msgid "New key"
+msgstr "Neuer Schlüssel"
+
+msgid "Remove the key"
+msgstr "Schlüssel entfernen"
+
+msgid "An owner or admin of the club creates the key in Inkmate: Account → \"Access for your website and software\". Choose only \"Read games\". It stays on your server."
+msgstr "Den Schlüssel erstellt ein Inhaber oder Admin in Inkmate: Konto → „Zugang für eure Webseite und Software“. Wähle nur „Partien lesen“. Er bleibt auf eurem Server."
+
+msgid "Last checked %s ago. Without the webhook new games are on your site after 15 minutes at the latest."
+msgstr "Zuletzt nachgesehen vor %s. Ohne Webhook stehen neue Partien spätestens nach 15 Minuten auf eurer Seite."
+
+msgid "Inkmate refuses the key"
+msgstr "Inkmate lehnt den Schlüssel ab"
+
+msgid "It was revoked, or the Pro plan has ended. The games are gone from your pages."
+msgstr "Er wurde widerrufen, oder der Tarif Pro ist ausgelaufen. Die Partien sind von euren Seiten verschwunden."
+
+msgid "Inkmate cannot be reached right now"
+msgstr "Inkmate ist gerade nicht erreichbar"
+
+msgid "Your pages show the last games for up to 24 hours. The plugin tries again every 5 minutes."
+msgstr "Eure Seiten zeigen bis zu 24 Stunden lang den letzten Stand. Das Plugin versucht es alle 5 Minuten wieder."
+
+msgid "Show changes at once (optional)"
+msgstr "Änderungen sofort zeigen (freiwillig)"
+
+msgid "With the webhook Inkmate reports every change, and it is on your site a few seconds later."
+msgstr "Mit dem Webhook meldet Inkmate jede Änderung, und sie steht nach wenigen Sekunden auf eurer Seite."
+
+msgid "Your site needs https for this"
+msgstr "Dafür braucht eure Seite https"
+
+msgid "Inkmate only calls encrypted addresses."
+msgstr "Inkmate ruft nur verschlüsselte Adressen auf."
+
+msgid "1. Enter this address as the webhook in Inkmate"
+msgstr "1. Diese Adresse in Inkmate beim Webhook eintragen"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Copy the address"
+msgstr "Adresse kopieren"
+
+msgid "A club has one webhook address. If another system already uses it, leave this out."
+msgstr "Ein Verein hat genau eine Webhook-Adresse. Nutzt sie schon ein anderes System, lass das hier weg."
+
+msgid "The secret stands in %s and is changed there."
+msgstr "Das Geheimnis steht in %s und wird dort geändert."
+
+msgid "2. Paste the secret from Inkmate here"
+msgstr "2. Das Geheimnis aus Inkmate hier einfügen"
+
+msgid "Save the secret"
+msgstr "Geheimnis speichern"
+
+msgid "Inkmate shows it only once, right after you enter the address."
+msgstr "Inkmate zeigt es nur einmal, direkt nach dem Eintragen."
+
+msgid "The webhook works"
+msgstr "Der Webhook funktioniert"
+
+msgid "Last call from Inkmate: %s ago."
+msgstr "Letzte Meldung von Inkmate: vor %s."
+
+msgid "No call from Inkmate yet"
+msgstr "Noch keine Meldung von Inkmate"
+
+msgid "Send a test call in Inkmate. If none arrives, a security plugin may block the REST API."
+msgstr "Schick in Inkmate einen Testaufruf. Kommt keiner an, sperrt vielleicht ein Sicherheits-Plugin die REST-API."
+
+msgid "Remove the secret"
+msgstr "Geheimnis entfernen"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "Show \"Read with Inkmate\" under the games"
+msgstr "„Mit Inkmate gelesen“ unter den Partien zeigen"
+
+msgid "Optional. Links to inkmate.eu."
+msgstr "Freiwillig. Verlinkt auf inkmate.eu."
+
+msgid "Load embeds only after a click"
+msgstr "Embeds erst nach einem Klick laden"
+
+msgid "For blocks with a link instead of the key."
+msgstr "Gilt für Blöcke mit Link statt Schlüssel."
+
+msgid "Save the display"
+msgstr "Anzeige speichern"
+
+msgid "Copies on your server"
+msgstr "Zwischenspeicher"
+
+msgid "Games stay on your server for 24 hours at most. When a player takes back a game or the name, both disappear here by themselves."
+msgstr "Partien liegen höchstens 24 Stunden auf eurem Server. Nimmt ein Spieler seine Partie oder seinen Namen zurück, verschwindet beides hier von selbst."
+
+msgid "If you use a cache plugin, it leaves out the pages with games from the key, so that nothing old stays there."
+msgstr "Nutzt ihr ein Cache-Plugin, lässt es die Seiten mit Partien über den Schlüssel aus, damit dort nichts Altes stehen bleibt."
+
+msgid "Fetch everything again now"
+msgstr "Jetzt alles neu holen"
+
+msgid "Back to the season of %s"
+msgstr "Zur Saison von %s"
+
+msgid "Choose a game for this block."
+msgstr "Wähle für diesen Block eine Partie aus."
+
+msgid "The games cannot be reached right now."
+msgstr "Die Partien sind gerade nicht erreichbar."
+
+msgid "Please come back a little later."
+msgstr "Schau bitte später noch einmal vorbei."
+
+msgid "The key is no longer valid, or the Pro plan has ended. Visitors see nothing here. With a link from Inkmate you can go on showing the games."
+msgstr "Der Schlüssel gilt nicht mehr, oder der Tarif Pro ist ausgelaufen. Besucher sehen an dieser Stelle nichts. Mit einem Link aus Inkmate könnt ihr die Partien weiter zeigen."
+
+msgid "Check the key"
+msgstr "Schlüssel prüfen"
+
+msgid "This block needs the key from Inkmate. Visitors see nothing here."
+msgstr "Dieser Block braucht den Schlüssel aus Inkmate. Besucher sehen an dieser Stelle nichts."
+
+msgid "Inkmate no longer has what this block shows. Visitors see nothing here. Choose something else or remove the block."
+msgstr "Was dieser Block zeigt, gibt es in Inkmate nicht mehr. Besucher sehen an dieser Stelle nichts. Wähle etwas anderes oder entferne den Block."
+
+msgid "There are no games here right now."
+msgstr "Hier stehen gerade keine Partien."
+
+msgid "Y-m-d"
+msgstr "d.m.Y"
+
+msgid "Choose a team for this block."
+msgstr "Wähle für diesen Block eine Mannschaft aus."
+
+msgid "The first game appears here after the first match day."
+msgstr "Die erste Partie erscheint hier nach dem ersten Spieltag."
+
+msgid "Back to the match against %s"
+msgstr "Zum Kampf gegen %s"
+
+msgid "Round"
+msgstr "Runde"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Fixture"
+msgstr "Begegnung"
+
+msgid "Result"
+msgstr "Ergebnis"
+
+msgid "Games"
+msgstr "Partien"
+
+msgid "The first game appears here after the first match day on %s."
+msgstr "Die erste Partie erscheint hier nach dem ersten Spieltag am %s."
+
+msgid "No games have been published yet."
+msgstr "Es sind noch keine Partien veröffentlicht."
+
+msgid "Season %s"
+msgstr "Saison %s"
+
+msgid "not played yet"
+msgstr "noch nicht gespielt"
+
+msgid "no games yet"
+msgstr "noch keine Partien"
+
+msgid "forfeited"
+msgstr "kampflos"
+
+msgid "no public games"
+msgstr "keine öffentlichen Partien"
+
+msgid "%1$d of %2$d games"
+msgstr "%1$d von %2$d Partien"
+
+msgid "Boards"
+msgstr "Bretter"
+
+msgid "Written with AI assistance."
+msgstr "Mit KI-Unterstützung erstellt."
+
+msgid "Replay"
+msgstr "Nachspielen"
+
+msgid "Replay the game on board %d"
+msgstr "Partie an Brett %d nachspielen"
+
+msgid "Game not public"
+msgstr "Partie nicht öffentlich"
+
+msgid "no player"
+msgstr "kein Spieler"
+
+msgid "Board"
+msgstr "Brett"
+
+msgid "White"
+msgstr "Weiß"
+
+msgid "Black"
+msgstr "Schwarz"
+
+msgid "AI comment"
+msgstr "KI-Kommentar"
+
+msgid "Chess board, use the arrow keys to replay the game"
+msgstr "Schachbrett, mit den Pfeiltasten durch die Partie"
+
+msgid "To the start"
+msgstr "Zum Anfang"
+
+msgid "One move back"
+msgstr "Einen Zug zurück"
+
+msgid "One move forward"
+msgstr "Einen Zug vor"
+
+msgid "To the end"
+msgstr "Zum Ende"
+
+msgid "Turn the board"
+msgstr "Brett drehen"
+
+msgid "Theory"
+msgstr "Theorie"
+
+msgid "Brilliant"
+msgstr "Brillant"
+
+msgid "Great"
+msgstr "Großartig"
+
+msgid "Best move"
+msgstr "Bester Zug"
+
+msgid "Excellent"
+msgstr "Exzellent"
+
+msgid "Good"
+msgstr "Gut"
+
+msgid "Inaccuracy"
+msgstr "Ungenauigkeit"
+
+msgid "Missed chance"
+msgstr "Chance verpasst"
+
+msgid "Mistake"
+msgstr "Fehler"
+
+msgid "Blunder"
+msgstr "Patzer"
+
+msgid "Read with Inkmate"
+msgstr "Mit Inkmate gelesen"
+
+msgid "Round %s"
+msgstr "Runde %s"
+
+msgid "Shows your chess club's season, team matches and games from Inkmate. New games appear by themselves."
+msgstr "Zeigt Saison, Mannschaftskämpfe und Partien eures Schachvereins aus Inkmate. Neue Partien erscheinen von selbst."
+
+msgid "Connected: %d team found"
+msgid_plural "Connected: %d teams found"
+msgstr[0] "Verbunden: %d Mannschaft gefunden"
+msgstr[1] "Verbunden: %d Mannschaften gefunden"
+
+msgid "%d game"
+msgid_plural "%d games"
+msgstr[0] "%d Partie"
+msgstr[1] "%d Partien"
+
+msgid "%d forfeit"
+msgid_plural "%d forfeits"
+msgstr[0] "%d kampflos"
+msgstr[1] "%d kampflos"
+
+msgctxt "block description"
+msgid "Shows a season, a team match or a game from Inkmate. New games appear by themselves."
+msgstr "Zeigt eine Saison, einen Mannschaftskampf oder eine Partie aus Inkmate. Neue Partien erscheinen von selbst."

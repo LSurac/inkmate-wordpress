@@ -1,0 +1,63 @@
+# A WordPress with the plugin and a stand-in for Inkmate (dev/fake-inkmate.mjs), for trying things out and for the tests.
+# WP_TAG and PORT choose another WordPress beside it: see dev/test.sh.
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: local-only
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    tmpfs: /var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 2s
+      retries: 60
+
+  inkmate:
+    image: node:26-alpine
+    command: node /app/fake-inkmate.mjs
+    volumes: ['./dev:/app:ro']
+    ports: ['127.0.0.1:${FAKE_PORT:-8098}:8098']
+
+  wordpress:
+    image: wordpress:${WP_TAG:-7.2.0-php8.5-apache}
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: local-only
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: '1'
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'INKMATE_APP_URL', getenv( 'INKMATE_APP_URL' ) );
+        define( 'WP_DEBUG_DISPLAY', false );
+        define( 'WP_DEBUG_LOG', '/tmp/wp-debug.log' );
+      INKMATE_APP_URL: http://inkmate:8098
+    ports: ['127.0.0.1:${PORT:-8097}:80']
+    volumes:
+      - site:/var/www/html
+      - ./inkmate-partien:/var/www/html/wp-content/plugins/inkmate-partien
+
+  cli:
+    image: wordpress:${CLI_TAG:-cli-php8.5}
+    profiles: [tools]
+    user: '33:33'
+    depends_on: [wordpress]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: local-only
+      WORDPRESS_DB_NAME: wordpress
+      INKMATE_APP_URL: http://inkmate:8098
+      WP_CLI_CACHE_DIR: /tmp/wp-cli
+    volumes:
+      - site:/var/www/html
+      - ./inkmate-partien:/var/www/html/wp-content/plugins/inkmate-partien
+      - ./dev:/dev-files:ro
+      - ./tests:/tests:ro
+      - ./.tools:/tools:ro
+
+volumes:
+  site:

@@ -1,0 +1,5 @@
+The chess pieces are drawings by Cburnett (Colin M.L. Burnett), unchanged from his files of 2007-01-03 on Wikimedia Commons:
+https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces ("Chess_klt45.svg" and the eleven like it).
+
+He offers them under several licences, among them the GNU General Public License, version 2 or later, which applies here
+(GPL-2.0-or-later, see the file LICENSE of the plugin).
