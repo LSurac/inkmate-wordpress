@@ -28,15 +28,17 @@ final class ViewsTest extends PluginTestCase {
 			array( array( 'gamesOnline' => 7, 'forfeits' => 1 ), '7 Partien, 1 kampflos' ),
 			array( array( 'gamesOnline' => 6, 'result' => null ), '6 von 8 Partien' ),
 			array( array( 'gamesOnline' => 1, 'boardCount' => 1 ), ' 1 Partie' ),
-			array( array( 'gamesOnline' => 0, 'forfeits' => 8 ), ': 3 kampflos' ),
-			array( array( 'gamesOnline' => 0, 'result' => null, 'date' => '2099-01-01' ), 'noch nicht gespielt' ),
-			array( array( 'gamesOnline' => 0, 'result' => null, 'date' => '2026-01-01' ), 'noch keine Partien' ),
+			array( array( 'gamesOnline' => 0, 'forfeits' => 8, 'updatedAt' => null ), ': 3 kampflos' ),
+			array( array( 'gamesOnline' => 0, 'forfeits' => 1 ), ': 3 keine öffentlichen Partien' ),
+			array( array( 'gamesOnline' => 0, 'result' => null ), '– keine öffentlichen Partien' ),
+			array( array( 'gamesOnline' => 0, 'result' => null, 'updatedAt' => null, 'date' => '2099-01-01' ), 'noch nicht gespielt' ),
+			array( array( 'gamesOnline' => 0, 'result' => null, 'updatedAt' => null, 'date' => '2026-01-01' ), 'noch keine Partien' ),
 			array( array( 'isHome' => false ), 'SF Beispielheim 1 – SC Musterstadt 1' ),
 		);
 	}
 
 	public function test_season_before_its_first_match_day_names_the_day(): void {
-		$this->inkmate['teams/3/seasons/12'][1] = self::season( array( self::fixture( 1, '2099-10-11', array( 'gamesOnline' => 0, 'result' => null ) ) ) );
+		$this->inkmate['teams/3/seasons/12'][1] = self::season( array( self::fixture( 1, '2099-10-11', array( 'gamesOnline' => 0, 'result' => null, 'updatedAt' => null ) ) ) );
 		$this->assertStringContainsString( 'nach dem ersten Spieltag am 11.10.2099', Views::season( 3, 0 ) );
 	}
 

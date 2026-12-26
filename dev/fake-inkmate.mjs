@@ -49,8 +49,9 @@ function match() {
 	};
 }
 
+/** Like Inkmate, gamesOnline counts public games only: a match with updatedAt and none online has games nobody may see. */
 const fixture = ( id, date, round, isHome, opponent, result, gamesOnline, forfeits = 0 ) =>
-	( { id, date, round, isHome, opponent, result, gamesOnline, boardCount: 8, updatedAt: '2026-12-13T18:00:00+00:00', forfeits } );
+	( { id, date, round, isHome, opponent, result, gamesOnline, boardCount: 8, updatedAt: date < '2099' ? '2026-12-13T18:00:00+00:00' : null, forfeits } );
 
 function answer( path ) {
 	const seasons = [ { id: 12, name: '2026/27', league: 'Landesliga' }, { id: 11, name: '2025/26', league: 'Bezirksliga' } ];
@@ -60,8 +61,8 @@ function answer( path ) {
 		case 'teams/3/seasons/12':
 			return { team: { id: 3, name: 'SC Musterstadt 1' }, season: { id: 12, name: '2026/27' }, league: 'Landesliga', fixtures: [
 				fixture( 4716, '2099-02-07', 6, false, 'SK Testhausen 1', null, 0 ), fixture( 4715, '2099-01-17', 5, true, 'SG Mustertal 1', null, 0 ),
-				fixture( 4714, '2026-12-13', 4, false, 'TSV Beispielau 1', null, 6 ), fixture( 4713, '2026-11-29', 3, true, 'SK Probstadt 1', '4 : 4', 8 ),
-				fixture( 4712, '2026-11-08', 2, false, 'SV Testingen 2', '4½ : 3½', 8 ), fixture( 4711, '2026-10-11', 1, true, 'SF Beispielheim 1', '5 : 3', 7, 1 ) ] };
+				fixture( 4714, '2026-12-13', 4, false, 'TSV Beispielau 1', null, 6 ), fixture( 4713, '2026-11-29', 3, true, 'SK Probstadt 1', '4 : 4', 0 ),
+				fixture( 4712, '2026-11-08', 2, false, 'SV Testingen 2', '4½ : 3½', 8 ), fixture( 4711, '2026-10-11', 1, true, 'SF Beispielheim 1', '5 : 3', state === 'withdrawn' ? 5 : 6, 1 ) ] };
 		case 'teams/3/seasons/11':
 			return { team: { id: 3, name: 'SC Musterstadt 1' }, season: { id: 11, name: '2025/26' }, league: 'Bezirksliga', fixtures: [] };
 		case 'teams/4/seasons/12':

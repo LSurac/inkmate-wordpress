@@ -231,7 +231,7 @@ final class Views {
 	}
 
 	private static function has_something_to_show( array $fixture ): bool {
-		return $fixture['gamesOnline'] > 0 || null !== $fixture['result'];
+		return $fixture['gamesOnline'] > 0 || null !== $fixture['result'] || null !== $fixture['updatedAt'];
 	}
 
 	private static function season_without_games( array $season ): string {
@@ -259,11 +259,12 @@ final class Views {
 		$online   = (int) $fixture['gamesOnline'];
 		$forfeits = (int) $fixture['forfeits'];
 		$played   = (int) $fixture['boardCount'] - $forfeits;
-		if ( ! $online && null === $fixture['result'] ) {
+		// A match without a public game may still have published ones: a minor's, for example.
+		if ( ! $online && null === $fixture['result'] && null === $fixture['updatedAt'] ) {
 			return '<span class="inkmate-soft">' . ( $fixture['date'] >= wp_date( 'Y-m-d' ) ? esc_html__( 'not played yet', 'inkmate-partien' ) : esc_html__( 'no games yet', 'inkmate-partien' ) ) . '</span>';
 		}
 		if ( ! $online ) {
-			return self::link( array( self::MATCH_PARAMETER => $fixture['id'] ), $block, $forfeits ? __( 'forfeited', 'inkmate-partien' ) : __( 'no public games', 'inkmate-partien' ) );
+			return self::link( array( self::MATCH_PARAMETER => $fixture['id'] ), $block, $played <= 0 ? __( 'forfeited', 'inkmate-partien' ) : __( 'no public games', 'inkmate-partien' ) );
 		}
 		$text = $online < $played
 			/* translators: 1: the published games, 2: all games of the match */

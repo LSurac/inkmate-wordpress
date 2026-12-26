@@ -69,7 +69,7 @@ const control = ( state ) => fetch( `${ inkmate }/control?state=${ state }` );
 	const foreign = [];
 	visitor.on( 'request', ( request ) => ! request.url().startsWith( base ) && ! /^(data|blob):/.test( request.url() ) && foreign.push( request.url() ) );
 	await visitor.goto( base + '/saison/' );
-	await visitor.getByText( '7 Partien, 1 kampflos' ).click();
+	await visitor.getByText( '6 von 7 Partien, 1 kampflos' ).click();
 	await visitor.getByRole( 'link', { name: 'Partie an Brett 2 nachspielen' } ).click();
 	check( 'a game opens on the same page', visitor.url().includes( '/saison/?inkmate-kampf=4711&inkmate-partie=Game2' ), visitor.url() );
 	await visitor.locator( '.inkmate-chessboard' ).focus();
