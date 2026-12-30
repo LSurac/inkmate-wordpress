@@ -32,6 +32,12 @@ docker compose -p inkmate-wp65 run --rm cli sh /dev-files/set-up.sh http://local
 docker compose -p inkmate-wp65 run --rm cli sh /dev-files/run-tests.sh
 ```
 
+Against the real Inkmate instead of the stand-in, for example after a change of its read API or webhook: run Inkmate's API
+locally with a throwaway PostgreSQL and `Webhooks__AllowInsecureTargets=true`, and a WordPress of its own beside it with
+`APP_URL=http://host.docker.internal:<port of the API>`, another `PORT` and `FAKE_PORT` and `docker compose -p <name>`. The club
+needs Pro, the accepted data processing agreement and its provider details to publish a game, and the players an age mark:
+without one the page says "Partie nicht öffentlich". A change reaches the page after 11 to 15 seconds.
+
 Before a release also:
 
 | What | How |
