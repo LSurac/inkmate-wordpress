@@ -52,6 +52,10 @@ when one is missing, `wp i18n make-mo wp-content/plugins/inkmate-partien/languag
 
 `python dev/build-zip.py` packs the ZIP.
 
+`.wordpress-org/` holds the pictures of the plugin's page on wordpress.org: icon, banner (English and German) and screenshots.
+They go into the folder `assets` of its SVN, not into the ZIP. `node dev/listing.cjs <folder of playwright> <folder of
+Inkmate.Web>` makes them anew from the test site; their captions stand in `readme.txt` in the same order.
+
 ## Licence
 
 GPL-2.0-or-later. The pieces are by Cburnett (GPL-2.0-or-later), chess.js is by Jeff Hlywa (BSD-2-Clause).

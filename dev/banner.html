@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- The banner of the plugin's page on wordpress.org, 772 x 250; dev/listing.cjs fills in the texts and takes the picture. -->
+<meta charset="utf-8">
+<style>
+	* { box-sizing: border-box; margin: 0; }
+	body { position: relative; width: 772px; height: 250px; overflow: hidden; background: radial-gradient(420px 260px at 82% 40%, #34508f 0%, #1d2433 100%); font-family: 'Plus Jakarta Sans'; color: #fff; }
+	/* The logo has a margin of its own: moved left by it, the drop stands above the line. */
+	.brand { position: absolute; left: 31px; top: 66px; display: flex; align-items: center; gap: 2px; }
+	.brand svg { width: 60px; height: 60px; border-radius: 14px; }
+	.brand b { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
+	.line { position: absolute; left: 44px; top: 144px; width: 290px; font-size: 19px; line-height: 1.35; font-weight: 500; color: #dfe5f2; }
+	.sheet { position: absolute; left: 356px; top: 46px; width: 150px; height: 230px; padding: 12px 10px; background: #fbfaf7; border-radius: 4px; transform: rotate(-7deg); box-shadow: 0 10px 28px rgb(0 0 0 / 35%); font: 600 21px/25px Caveat; color: #1f47a8; }
+	.sheet div { display: grid; grid-template-columns: 22px 1fr 1fr; border-bottom: 1px solid #cfd5e2; }
+	.sheet i { font: 600 9px/25px 'Plus Jakarta Sans'; color: #7f8aa3; }
+	.page { position: absolute; left: 470px; top: 20px; width: 266px; height: 210px; background: #fff; border-radius: 9px; overflow: hidden; box-shadow: 0 14px 36px rgb(0 0 0 / 45%); color: #1d2433; }
+	.bar { height: 18px; background: #e6e9f0; padding: 6px 8px; display: flex; gap: 4px; }
+	.bar span { width: 6px; height: 6px; border-radius: 50%; background: #aab3c5; }
+	.board { position: absolute; left: 10px; top: 27px; width: 173px; height: 173px; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); border-radius: 3px; overflow: hidden; }
+	.board span { background: center / 92% no-repeat #eef1f6; }
+	.board .dark { background-color: #b7c4e8; }
+	.board .to { background-color: #f2c14e; }
+	.moves { position: absolute; left: 193px; top: 30px; width: 66px; font-size: 10px; line-height: 19px; font-weight: 600; }
+	.moves p { padding: 0 6px; border-radius: 4px; white-space: nowrap; }
+	.moves .now { background: #2f5fd0; color: #fff; }
+</style>
+<div class="brand"><!--logo--><b>Inkmate</b></div>
+<p class="line"></p>
+<div class="sheet"></div>
+<div class="page"><div class="bar"><span></span><span></span><span></span></div><div class="board"></div><div class="moves"></div></div>
+<script>
+	/** @param pieces the folder of the pieces' drawings */
+	function fill( { line, sheet, moves, pieces } ) {
+		document.querySelector( '.line' ).textContent = line;
+		document.querySelector( '.sheet' ).innerHTML = sheet.map( ( [ white, black ], index ) => `<div><i>${ index + 1 }</i><span>${ white }</span><span>${ black }</span></div>` ).join( '' );
+		document.querySelector( '.moves' ).innerHTML = moves.map( ( move ) => `<p class="${ /!!/.test( move ) ? 'now' : '' }">${ move }</p>` ).join( '' );
+		// The game of dev/fake-inkmate.mjs after 16. Qb8+.
+		const rows = '1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4'.split( '/' ).map( ( row ) => row.replace( /\d/g, ( empty ) => ' '.repeat( empty ) ) );
+		document.querySelector( '.board' ).innerHTML = rows.flatMap( ( row, y ) => [ ...row ].map( ( piece, x ) => {
+			const drawing = piece.trim() && `background-image:url('${ pieces }/${ piece === piece.toUpperCase() ? 'w' : 'b' }${ piece.toUpperCase() }.svg')`;
+			return `<span class="${ ( x + y ) % 2 ? 'dark' : '' } ${ x === 1 && y === 0 ? 'to' : '' }" style="${ drawing }"></span>`;
+		} ) ).join( '' );
+	}
+</script>

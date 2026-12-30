@@ -62,6 +62,15 @@ The games take the fonts and colours of your theme. In the additional CSS you ca
 
 The pieces are by Cburnett (GPL-2.0-or-later), the rules of chess come from chess.js by Jeff Hlywa (BSD-2-Clause). Both are part of the plugin.
 
+== Screenshots ==
+
+1. A game to replay, with comments, in your theme's fonts and colours.
+2. The season of a team.
+3. A match with its report and boards.
+4. Season, match and game on a phone.
+5. The block in the editor: choose the team and the season.
+6. The connection to Inkmate in the settings.
+
 == Changelog ==
 
 = 0.1.0 =
