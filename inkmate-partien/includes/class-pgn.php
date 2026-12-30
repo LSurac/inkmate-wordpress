@@ -11,10 +11,13 @@ defined( 'ABSPATH' ) || exit;
 
 final class Pgn {
 
+	/** The comment Inkmate closes a game with that ends before a move nobody could make out; it belongs to no move. */
+	const REST_UNREADABLE = 'Rest unleserlich';
+
 	/**
 	 * The tags and the moves of one game without variations.
 	 *
-	 * @return array{tags: array<string, string>, moves: array<int, array{san: string, class: string, text: string}>}
+	 * @return array{tags: array<string, string>, moves: array<int, array{san: string, class: string, text: string}>, rest_unreadable: bool}
 	 */
 	public static function parse( string $pgn ): array {
 		$tags = array();
@@ -23,10 +26,16 @@ final class Pgn {
 				$tags[ $match[1] ] = stripslashes( $match[2] );
 			}
 		}
+		$rest_unreadable = false;
+
 		$parts = preg_split( '/\R\s*\R/', trim( $pgn ), 2 );
 		$moves = array();
 		preg_match_all( '/\{[^}]*\}|[^\s{}]+/', isset( $parts[1] ) ? $parts[1] : '', $tokens );
 		foreach ( $tokens[0] as $token ) {
+			if ( '{' . self::REST_UNREADABLE . '}' === $token ) {
+				$rest_unreadable = true;
+				continue;
+			}
 			if ( '{' === $token[0] ) {
 				if ( $moves ) {
 					$moves[ count( $moves ) - 1 ] = array_merge( $moves[ count( $moves ) - 1 ], self::comment( substr( $token, 1, -1 ) ) );
@@ -43,8 +52,9 @@ final class Pgn {
 			}
 		}
 		return array(
-			'tags'  => $tags,
-			'moves' => $moves,
+			'tags'            => $tags,
+			'moves'           => $moves,
+			'rest_unreadable' => $rest_unreadable,
 		);
 	}
 

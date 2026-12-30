@@ -358,11 +358,12 @@ final class Views {
 			. '<p class="inkmate-about">' . esc_html( implode( ' · ', $about ) ) . '</p>'
 			. '<h2 class="inkmate-title">' . esc_html( $game['white'] . ' – ' . $game['black'] ) . '</h2>'
 			. '<p class="inkmate-opening"><strong>' . esc_html( self::result_text( $game['result'] ) ) . '</strong>' . esc_html( $opening ) . '</p>'
-			. self::viewer( $pgn['moves'], (bool) $game['aiComments'] );
+			. self::viewer( $pgn, (bool) $game['aiComments'] );
 	}
 
 	/** The moves and comments as text; the script adds the board and shows one comment at a time. */
-	private static function viewer( array $moves, bool $ai_comments ): string {
+	private static function viewer( array $pgn, bool $ai_comments ): string {
+		$moves = $pgn['moves'];
 		$list  = '';
 		$notes = '';
 		foreach ( $moves as $index => $move ) {
@@ -380,6 +381,7 @@ final class Views {
 				. ( $move['text'] && $ai_comments ? '<p class="inkmate-soft">' . esc_html__( 'AI comment', 'inkmate-partien' ) . '</p>' : '' )
 				. '</div>';
 		}
+		$rest  = $pgn['rest_unreadable'] ? '<p class="inkmate-soft inkmate-rest">' . esc_html__( 'The rest is unreadable', 'inkmate-partien' ) . '</p>' : '';
 		$texts = array(
 			'board'    => __( 'Chess board, use the arrow keys to replay the game', 'inkmate-partien' ),
 			'first'    => __( 'To the start', 'inkmate-partien' ),
@@ -390,7 +392,7 @@ final class Views {
 		);
 		return '<div class="inkmate-viewer" data-moves="' . esc_attr( wp_json_encode( array_column( $moves, 'san' ) ) ) . '" data-texts="' . esc_attr( wp_json_encode( $texts ) ) . '">'
 			. '<div class="inkmate-stage"></div>'
-			. '<div class="inkmate-side"><div class="inkmate-notes" aria-live="polite">' . $notes . '</div><ol class="inkmate-moves">' . $list . '</ol></div>'
+			. '<div class="inkmate-side"><div class="inkmate-notes" aria-live="polite">' . $notes . '</div><ol class="inkmate-moves">' . $list . '</ol>' . $rest . '</div>'
 			. '</div>';
 	}
 

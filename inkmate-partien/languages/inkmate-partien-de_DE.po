@@ -350,6 +350,9 @@ msgstr "Schwarz"
 msgid "AI comment"
 msgstr "KI-Kommentar"
 
+msgid "The rest is unreadable"
+msgstr "Rest unleserlich"
+
 msgid "Chess board, use the arrow keys to replay the game"
 msgstr "Schachbrett, mit den Pfeiltasten durch die Partie"
 

@@ -138,3 +138,4 @@ Mistake = Fehler
 Blunder = Patzer
 Round %s = Runde %s
 Read with Inkmate = Mit Inkmate gelesen
+The rest is unreadable = Rest unleserlich

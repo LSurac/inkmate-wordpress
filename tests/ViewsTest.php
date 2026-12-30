@@ -93,6 +93,26 @@ final class ViewsTest extends PluginTestCase {
 		$this->assertStringNotContainsString( '%tactic', $html );
 	}
 
+	public function test_game_with_an_unreadable_rest_keeps_the_last_moves_comment_and_marks_the_rest_as_no_comment(): void {
+		$pgn = str_replace( ' 1/2-1/2', ' {Rest unleserlich} 1/2-1/2', self::match_game()['pgn'] );
+		$this->inkmate[ 'games/' . self::GAME ][1]['pgn'] = $pgn;
+		$html = Views::game( self::GAME );
+		$this->assertStringContainsString( '2… f6 · Fehler', $html );
+		$this->assertStringContainsString( 'Schwächt den König.', $html );
+		$this->assertStringContainsString( '</ol><p class="inkmate-soft inkmate-rest">Rest unleserlich</p>', $html );
+	}
+
+	public function test_game_with_an_unreadable_rest_before_its_analysis_has_no_ai_comment(): void {
+		$this->inkmate[ 'games/' . self::GAME ][1]['pgn'] = "[Event \"Landesliga\"]\n\n1. e4 e5 {Rest unleserlich} *\n";
+		$html = Views::game( self::GAME );
+		$this->assertStringContainsString( 'inkmate-rest', $html );
+		$this->assertStringNotContainsString( 'KI-Kommentar', $html );
+	}
+
+	public function test_game_read_to_its_end_says_nothing_about_a_rest(): void {
+		$this->assertStringNotContainsString( 'inkmate-rest', Views::game( self::GAME ) );
+	}
+
 	public function test_views_escape_what_inkmate_sends(): void {
 		$bad                               = '<script>alert(1)</script>';
 		$this->inkmate['fixtures/4711'][1] = self::match( array( 'homeTeam' => $bad, 'league' => $bad, 'games' => array( self::match_game( array( 'white' => $bad ) ) ), 'report' => array( 'title' => $bad, 'text' => $bad, 'gameOfTheDay' => null, 'fromAiDraft' => false ) ) );
